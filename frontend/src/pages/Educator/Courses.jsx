@@ -62,7 +62,9 @@ const Courses = () => {
 
                 <tr key={index} className='border-b hover:bg-gray-5 transition-duration-200'>
                   <td className='py-3 px-4 flex items-center gap-4'>
-                    {course?.thumbnail ? <img src={course?.thumbnail} alt="" className='w-25 h-14 object-cover rounded-md' /> : <img src={img} alt="" className='w-25 h-14 object-cover rounded-md' />}<span>{course?.title}</span>
+                    {course?.thumbnail
+                      ? <img src={course?.thumbnail} alt="" className='w-25 h-14 object-cover rounded-md' />
+                      : <img src={img} alt="" className='w-25 h-14 object-cover rounded-md' />}<span>{course?.title}</span>
                   </td>
 
                   {course?.price ? <td className='px-4 py-3'>{course?.price} </td>
@@ -87,11 +89,13 @@ const Courses = () => {
           {creatorCourseData?.map((course, index) => (
             <div key={index} className='bg-white rounded-lg shadow p-4 flex flex-col gap-3'>
               <div className='flex gap-4 items-center'>
-                {course?.thumbnail ? <img src={course?.thumbnail} alt="" className='w-16 rounded-md object-cover' /> : <img src={img} alt="" className='w-16 rounded-md object-cover' />}
+                {course?.thumbnail
+                  ? <img src={course?.thumbnail} alt="" className='w-16 rounded-md object-cover' />
+                  : <img src={img} alt="" className='w-16 rounded-md object-cover' />}
                 <div className='flex-1'>
-                  
+
                   <h2 className='font-medium text-sm'>{course?.title}</h2>
-                  
+
                   {course?.price ? <p className='text-gray-600 text-xs mt-1'>₹ {course?.price} </p> : <p className='text-gray-600 text-xs mt-1'>₹ NA</p>}
                 </div>
                 <FaEdit className='text-gray-600 hover:text-blue-600 cursor-pointer' onClick={() => navigate(`/editcourse/${course?._id}`)} />
