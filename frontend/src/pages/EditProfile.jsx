@@ -16,13 +16,21 @@ const EditProfile = () => {
     const [photoUrl, setPhotoUrl] = useState(null)
     const [loading, setLoading] = useState(false)
     const dispatch = useDispatch()
+    const [preview, setPreview] = useState(null)
+
+    const handlePhoto = (e) => {
+        const file = e.target.files[0]
+        if (!file) return
+        setPhotoUrl(file)
+        setPreview(URL.createObjectURL(file))
+    }
 
     const handleEditProfile = async () => {
         setLoading(true)
         const formData = new FormData()
         formData.append("name", name)
         formData.append("description", description)
-        formData.append("photoUrl", photoUrl)
+        if (photoUrl) formData.append("photoUrl", photoUrl)
 
         try {
             const result = await axios.post(serverUrl + "/api/user/profile", formData, { withCredentials: true })
@@ -45,10 +53,10 @@ const EditProfile = () => {
                 <form action="" className='space-y-5' onSubmit={(e) => e.preventDefault()}>
                     <div className='flex flex-col items-center text-center'>
 
-                        {userData?.photoUrl
-                            ? <img src={userData?.photoUrl} className='w-24 h-24 rounded-full object-cover border-4 border-[black]' alt="" />
+                        {(preview || userData?.photoUrl)
+                            ? <img src={preview || userData.photoUrl} className='w-24 h-24 rounded-full object-cover border-4 border-[black]' alt="" />
                             : <div className='w-24 h-24 rounded-full text-white flex items-center justify-center text-[30px] border-2 bg-[black] border-white'>
-                                {userData?.name.slice(0, 1).toUpperCase()}
+                                {userData?.name?.slice(0, 1).toUpperCase()}
                             </div>}
                     </div>
 
@@ -59,7 +67,7 @@ const EditProfile = () => {
                             placeholder='photoUrl'
                             accept='image/*'
                             className='w-full px-4 py-2 border rounded-md text-sm '
-                            onChange={(e) => setPhotoUrl(e.target.files[0])} />
+                            onChange={handlePhoto} />
                     </div>
                     <div>
                         <label htmlFor="name" className='text-sm font-medium text-gray-700'> UserName</label>
