@@ -8,30 +8,33 @@ export const getCurrentUser = async (req, res) => {
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
-       return res.status(200).json(user);
+        return res.status(200).json(user);
     } catch (error) {
-       return res.status(500).json({ message: `GetCurrentUser error ${error}`});
+        return res.status(500).json({ message: `GetCurrentUser error ${error}` });
     }
 }
 
-export const updateProfile = async (req,res) =>{
+export const updateProfile = async (req, res) => {
     try {
         const userId = req.userId
-        const {description, name} = req.body
-        let photoUrl 
-        if(req.file){
-           photoUrl = await uploadOnCloudinary(req.file.path)
-        }
-        const user = await User.findByIdAndUpdate(userId, {name, description, photoUrl})
+        const { description, name } = req.body
 
-        if(!user){
-            return res.status(404).json({ message: 'User not found' });
+        const updateData = {}
+        if (name?.trim()) updateData.name = name.trim()
+        if (description !== undefined) updateData.description = description
+        if (req.file) {
+            updateData.photoUrl = await uploadOnCloudinary(req.file.path)
         }
-        await user.save()
-       return res.status(200).json(user);
 
+        const user = await User.findByIdAndUpdate(userId, updateData, { new: true })
+            .select("-password -resetOtp -otpExpires -isOtpVerified")
+            .populate("enrolledCourses")
+
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' })
+        }
+        return res.status(200).json(user)
     } catch (error) {
-          return res.status(500).json({ message: `updateProfile error ${error}`});
-        
+        return res.status(500).json({ message: `updateProfile error ${error}` })
     }
 }
