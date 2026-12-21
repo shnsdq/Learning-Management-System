@@ -66,7 +66,7 @@ const EditProfile = () => {
                             name='photoUrl'
                             placeholder='photoUrl'
                             accept='image/*'
-                            className='w-full px-4 py-2 border rounded-md text-sm '
+                            className='w-full px-4 py-2 border rounded-md text-sm cursor-pointer '
                             onChange={handlePhoto} />
                     </div>
                     <div>
