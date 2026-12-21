@@ -64,7 +64,7 @@ export const editCourse = async (req, res) => {
 
         let course = await Course.findById(courseId)
         if (!course) {
-            return res.status(404).json({ message: "Course not found" }) // Changed to 404
+            return res.status(404).json({ message: "Course not found" }) 
         }
 
         if (String(course.creator) !== String(req.userId)) {
