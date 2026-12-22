@@ -20,7 +20,8 @@ export const createCourse = async (req, res) => {
 
         return res.status(201).json(course)
     } catch (error) {
-        return res.status(500).json({ message: `CreateCourse error ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "CreateCourse error" })
     }
 }
 
@@ -39,7 +40,8 @@ export const getPublishedCourses = async (req, res) => {
 
         return res.status(200).json(courses)
     } catch (error) {
-        return res.status(500).json({ message: `Failed to get isPublished courses ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to get isPublished course" })
     }
 }
 
@@ -53,7 +55,8 @@ export const getCreatorCourses = async (req, res) => {
 
         return res.status(200).json(courses)
     } catch (error) {
-        return res.status(500).json({ message: `Failed to get Creator Courses ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to get Creator Courses" })
     }
 }
 
@@ -64,7 +67,7 @@ export const editCourse = async (req, res) => {
 
         let course = await Course.findById(courseId)
         if (!course) {
-            return res.status(404).json({ message: "Course not found" }) 
+            return res.status(404).json({ message: "Course not found" })
         }
 
         if (String(course.creator) !== String(req.userId)) {
@@ -174,7 +177,8 @@ export const createLecture = async (req, res) => {
 
         return res.status(201).json({ lecture })
     } catch (error) {
-        return res.status(500).json({ message: `Failed to create Lecture ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to create Lecture" })
     }
 }
 
@@ -199,7 +203,7 @@ export const getCourseLecture = async (req, res) => {
 
     } catch (error) {
         console.log(error)
-        return res.status(500).json({ message: "Something went wrong"})
+        return res.status(500).json({ message: "Something went wrong" })
     }
 }
 
@@ -233,7 +237,8 @@ export const editLecture = async (req, res) => {
         return res.status(200).json(lecture)
 
     } catch (error) {
-        return res.status(500).json({ message: `Failed to edit Lecture ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to edit Lecture" })
     }
 }
 
@@ -254,7 +259,8 @@ export const removeLecture = async (req, res) => {
 
         return res.status(200).json({ message: "Lecture removed" })
     } catch (error) {
-        return res.status(500).json({ message: `Failed to remove Lecture ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to remove Lecture" })
     }
 }
 
@@ -272,6 +278,7 @@ export const getCreatorById = async (req, res) => {
 
         return res.status(200).json(user)
     } catch (error) {
-        return res.status(500).json({ message: `Failed to get Creator ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to get Creator" })
     }
 }
