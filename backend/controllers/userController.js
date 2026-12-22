@@ -10,7 +10,8 @@ export const getCurrentUser = async (req, res) => {
         }
         return res.status(200).json(user);
     } catch (error) {
-        return res.status(500).json({ message: `GetCurrentUser error ${error}` });
+        console.log(error)
+        return res.status(500).json({ message: "GetCurrentUser error" });
     }
 }
 
@@ -35,6 +36,7 @@ export const updateProfile = async (req, res) => {
         }
         return res.status(200).json(user)
     } catch (error) {
-        return res.status(500).json({ message: `updateProfile error ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "updateProfile error" })
     }
 }
