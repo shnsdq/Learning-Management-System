@@ -39,7 +39,8 @@ export const signup = async (req, res) => {
         return res.status(200).json({ message: "SignUp successful", user: safeUser })
 
     } catch (error) {
-        return res.status(500).json({ message: `Internal server ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Internal server" })
     }
 }
 
@@ -70,7 +71,8 @@ export const login = async (req, res) => {
 
         //return res.status(200).json({ message: "Login successful", user })
     } catch (error) {
-        return res.status(500).json({ message: `Login error ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Login error" })
     }
 }
 
@@ -79,7 +81,8 @@ export const logout = async (req, res) => {
         await res.clearCookie("token")
         res.status(200).json({ message: "Logout successful" })
     } catch (error) {
-        return res.status(500).json({ message: `Logout error ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Logout error" })
     }
 }
 
@@ -102,7 +105,8 @@ export const sendOTP = async (req, res) => {
 
         return res.status(200).json({ message: "OTP sent successfully" })
     } catch (error) {
-        return res.status(500).json({ message: `Send OTP error ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Send OTP error" })
     }
 }
 
@@ -122,7 +126,8 @@ export const verifyOTP = async (req, res) => {
 
         return res.status(200).json({ message: "OTP verified successfully" })
     } catch (error) {
-        return res.status(500).json({ message: `Verify OTP error ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Verify OTP error" })
     }
 }
 
@@ -142,7 +147,8 @@ export const resetPassword = async (req, res) => {
         await user.save()
         return res.status(200).json({ message: "Password reset successfully" })
     } catch (error) {
-        return res.status(500).json({ message: `Reset password error ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Reset password error" })
     }
 }
 
@@ -179,6 +185,7 @@ export const googleAuth = async (req, res) => {
         return res.status(200).json({ message: "Login successful", user: safeUser })
         // return res.status(200).json(user)
     } catch (error) {
-        return res.status(500).json({ message: `Internal server ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Internal server" })
     }
 }
