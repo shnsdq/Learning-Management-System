@@ -24,7 +24,7 @@ const ViewCourse = () => {
   const [selectedLecture, setSelectedLecture] = useState(null)
   const [creatorData, setCreatorData] = useState(null)
   const [creatorCourses, setCreatorCourses] = useState(null)
-  const [isEnrolled, setIsEnrolled] = useState(false)
+  const [justEnrolled, setJustEnrolled] = useState(false)
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState("")
   const [loading, setLoading] = useState(false)
@@ -67,15 +67,15 @@ const ViewCourse = () => {
     handleCreator()
   }, [selectedCourse])
 
-  const checkEnrollment = () => {
-    const verify = userData?.enrolledCourses?.some(c => (typeof c === 'string' ? c : c?._id).toString() === courseId?.toString())
+  useEffect(() => { setJustEnrolled(false) }, [courseId])
 
-    setIsEnrolled(!!verify)
-  }
+  const isEnrolled =
+    justEnrolled ||
+    !!userData?.enrolledCourses?.some(c => String(c?._id || c) === String(courseId))
 
   useEffect(() => {
     fetchCourseData()
-    checkEnrollment()
+
   }, [courseData, courseId, userData])
 
   useEffect(() => {
@@ -106,7 +106,7 @@ const ViewCourse = () => {
               userId
             },
               { withCredentials: true })
-            setIsEnrolled(true)
+            setJustEnrolled(true)
             toast.success(verifyPayment.data.message)
 
             // Immediately refresh user profile in Redux right after successful payment verification
@@ -114,7 +114,7 @@ const ViewCourse = () => {
             dispatch(setUserData(userUpdate.data || userUpdate.data.user))
 
           } catch (error) {
-            toast.error(error?.response?.data?.message)
+            toast.error(error?.response?.data?.message || "Payment verification failed")
           }
         }
       }
@@ -123,7 +123,7 @@ const ViewCourse = () => {
       rzp.open()
 
     } catch (error) {
-      toast.error("Something went wrong while enrolling.")
+      toast.error(error?.response?.data?.message || "Payment verification failed")
     }
   }
 
@@ -174,8 +174,8 @@ const ViewCourse = () => {
           <div className='w-full md:w-1/2'>
             <FaArrowLeftLong className='text-[black] w-[22px] h-[22px] cursor-pointer' onClick={() => navigate("/")} />
             {selectedCourse?.thumbnail
-              ? <img src={selectedCourse?.thumbnail} alt="" className='rounded-xl w-full object-cover' />
-              : <img src={img} alt="" className='rounded-xl w-full object-cover' />}
+              ? <img src={selectedCourse?.thumbnail} alt="" className='rounded-xl border-black w-full object-cover' />
+              : <img src={img} alt="" className='rounded-xl border-black w-full object-cover' />}
 
           </div>
 
@@ -264,7 +264,6 @@ const ViewCourse = () => {
 
             </div>
           </div>
-
         </div>
 
         {/* reviews */}
