@@ -7,6 +7,7 @@ import { serverUrl } from '../../App'
 import { setLectureData } from '../../redux/lectureSlice'
 import { toast } from 'react-toastify'
 import { ClipLoader } from 'react-spinners'
+import { useEffect } from 'react'
 
 const EditLecture = () => {
     const { courseId, lectureId } = useParams()
