@@ -30,8 +30,8 @@ const Dashboard = () => {
     }, 0) || 0
 
     return (
-        <div className='flex min-h-screen bg-gray-100'>
-            <FaArrowLeftLong className='w-[22px] absolute top-[10%] left-[10%] h-[22px] cursor-pointer' onClick={() => navigate('/')} />
+        <div className='flex min-h-screen bg-gray-100 relative'>
+            <FaArrowLeftLong className='w-[22px] absolute top-[10%] left-[10%] h-[22px] md:pb-6 cursor-pointer' onClick={() => navigate('/')} />
             <div className='w-full px-6 py-10 bg-gray-50 space-y-10'>
                 {/* main section */}
 
@@ -78,9 +78,7 @@ const Dashboard = () => {
                         </ResponsiveContainer>
                     </div>
                 </div>
-
             </div>
-
         </div>
     )
 }
