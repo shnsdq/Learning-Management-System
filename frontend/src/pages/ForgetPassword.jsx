@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { serverUrl } from '../App'
 import { toast } from 'react-toastify'
+import { ClipLoader } from 'react-spinners'
 
 const ForgetPassword = () => {
     const [step, setStep] = useState(1)
@@ -52,7 +53,7 @@ const ForgetPassword = () => {
                 toast.error("Password must be at least 8 characters")
                 return
             }
-            
+
             if (newPassword !== conPassword) {
                 setLoading(false)
                 toast.error("Passwords do not match")
