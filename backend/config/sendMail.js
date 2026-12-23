@@ -7,6 +7,7 @@ const transporter = nodemailer.createTransport({
   service: "Gmail",
   port: 465,
   secure: true, 
+  family: 4, // Force IPv4 connection
   auth: {
     user: process.env.USER_EMAIL,
     pass: process.env.USER_PASSWORD,
