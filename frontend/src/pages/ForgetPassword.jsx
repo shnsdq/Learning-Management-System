@@ -83,7 +83,7 @@ const ForgetPassword = () => {
                         <label htmlFor="email" className='block text-sm text-gray-700 font-medium'>Enter your Email</label>
                         <input id='email' type="email" placeholder='Enter your email' className='mt-1 w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[black]' required onChange={(e) => setEmail(e.target.value)} value={email} />
                     </div>
-                    <button className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' disabled={loading} onClick={sendOtp}>{loading ? <ClipLoader size={30} color='white' /> : "Send OTP"}</button>
+                    <button type="button" className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' disabled={loading} onClick={sendOtp}>{loading ? <ClipLoader size={30} color='white' /> : "Send OTP"}</button>
                 </form>
                 <div className='text-sm text-center mt-4 cursor-pointer' onClick={() => navigate("/login")}>Back to Login</div>
 
@@ -97,7 +97,7 @@ const ForgetPassword = () => {
                         <label htmlFor="otp" className='block text-sm text-gray-700 font-medium'>Please enter the 4 digit code sent to your email</label>
                         <input id='otp' type="text" placeholder='* * * *' className='mt-1 w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[black]' required onChange={(e) => setOtp(e.target.value)} value={otp} />
                     </div>
-                    <button className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' disabled={loading} onClick={verifyOtp} >
+                    <button type="button" className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' disabled={loading} onClick={verifyOtp} >
                         {loading ? <ClipLoader size={30} color='white' /> : "Verify OTP"}
                     </button>
                 </form>
@@ -118,7 +118,7 @@ const ForgetPassword = () => {
                         <label htmlFor="confirmPassword" className='block text-sm text-gray-700 font-medium'>Confirm Password</label>
                         <input id='confirmPassword' type="password" placeholder='********' className='mt-1 w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[black]' required onChange={(e) => setConPassword(e.target.value)} value={conPassword} />
                     </div>
-                    <button className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' onClick={resetPassword} disabled={loading} >
+                    <button type="button"  className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' onClick={resetPassword} disabled={loading} >
                         {loading ? <ClipLoader size={30} color='white' /> : "Reset Password"}
                     </button>
                 </form>
