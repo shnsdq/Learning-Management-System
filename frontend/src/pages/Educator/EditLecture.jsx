@@ -82,7 +82,7 @@ const EditLecture = () => {
                     </div>
                     <div>
                         <label htmlFor="" className='block text-sm font-medium text-gray-700 mb-1'>Video *</label>
-                        <input type="file" className='w-full p-2 border border-gray-300 rounded-md file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-gray-800 file:text-[white] hover:file:bg-gray-500' accept='video/*' onChange={(e) => setVideoFile(e.target.files[0])} />
+                        <input type="file" className='w-full p-2 border border-gray-300 rounded-md file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-gray-800 file:text-[white] hover:file:bg-gray-500 cursor-pointer' accept='video/*' onChange={(e) => setVideoFile(e.target.files[0])} />
                     </div>
 
                     <div className='flex items-center gap-3'>
@@ -94,7 +94,7 @@ const EditLecture = () => {
                 </div>
 
                 <div className='pt-4'>
-                    <button className='w-full bg-black text-white py-3 rounded-md text-sm font-medium hover:bg-gray-700 transition' disabled={loading} onClick={handleEditLecture}>{loading ? <ClipLoader size={30} color='white' /> : "Update Lecture"}</button>
+                    <button className='w-full bg-black text-white py-3 rounded-md text-sm font-medium hover:bg-gray-700 transition cursor-pointer' disabled={loading} onClick={handleEditLecture}>{loading ? <ClipLoader size={30} color='white' /> : "Update Lecture"}</button>
                 </div>
 
             </div>
