@@ -17,7 +17,7 @@ const ForgetPassword = () => {
     const sendOtp = async () => {
         setLoading(true)
         try {
-            const result = await axios.post(serverUrl + "/api/v1/auth/sendotp", { email }, { withCredentials: true }
+            const result = await axios.post(serverUrl + "/api/auth/sendotp", { email }, { withCredentials: true }
             )
             setLoading(false)
             setStep(2)
@@ -33,7 +33,7 @@ const ForgetPassword = () => {
     const verifyOtp = async () => {
         setLoading(true)
         try {
-            const result = await axios.post(serverUrl + "/api/v1/auth/verifyotp", { email, otp }, { withCredentials: true })
+            const result = await axios.post(serverUrl + "/api/auth/verifyotp", { email, otp }, { withCredentials: true })
             setLoading(false)
             setStep(3)
             toast.success(result.data.message)
@@ -47,13 +47,19 @@ const ForgetPassword = () => {
     const resetPassword = async () => {
         setLoading(true)
         try {
+            if (newPassword.length < 8) {
+                setLoading(false)
+                toast.error("Password must be at least 8 characters")
+                return
+            }
+            
             if (newPassword !== conPassword) {
                 setLoading(false)
                 toast.error("Passwords do not match")
                 return
             }
 
-            const result = await axios.post(serverUrl + "/api/v1/auth/resetpassword", { email, password: newPassword },
+            const result = await axios.post(serverUrl + "/api/auth/resetpassword", { email, newPassword },
                 { withCredentials: true })
             setLoading(false)
             toast.success(result.data.message)
@@ -76,7 +82,7 @@ const ForgetPassword = () => {
                         <label htmlFor="email" className='block text-sm text-gray-700 font-medium'>Enter your Email</label>
                         <input id='email' type="email" placeholder='Enter your email' className='mt-1 w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[black]' required onChange={(e) => setEmail(e.target.value)} value={email} />
                     </div>
-                    <button className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' disabled={loading} onClick={sendOtp}>{loading ? <Clipboard size={30} color='white' /> : "Send OTP"}</button>
+                    <button className='w-full bg-[black] text-white py-2 px-4 rounded-md hover:bg-[#4b4b4b] font-medium cursor-pointer' disabled={loading} onClick={sendOtp}>{loading ? <ClipLoader size={30} color='white' /> : "Send OTP"}</button>
                 </form>
                 <div className='text-sm text-center mt-4 cursor-pointer' onClick={() => navigate("/login")}>Back to Login</div>
 
