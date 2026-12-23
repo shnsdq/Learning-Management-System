@@ -78,7 +78,7 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
     try {
-        await res.clearCookie("token")
+        await res.clearCookie("token", { httpOnly: true, secure: true, sameSite: "none" })
         res.status(200).json({ message: "Logout successful" })
     } catch (error) {
         console.log(error)
@@ -140,6 +140,9 @@ export const resetPassword = async (req, res) => {
         }
         if (!user.isOtpVerified) {
             return res.status(400).json({ message: "Please verify your OTP first" })
+        }
+        if (!newPassword || newPassword.length < 8) {
+            return res.status(400).json({ message: "Enter strong password" })
         }
         const salt = await bcrypt.genSalt(10)
         user.password = await bcrypt.hash(newPassword, salt)
