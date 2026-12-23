@@ -64,6 +64,7 @@ export const searchWithAi = async (req, res) => {
 
         return res.status(200).json(courses)
     } catch (error) {
-        return res.status(500).json({ message: `Failed to search ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to search" })
     }
 }
