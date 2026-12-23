@@ -34,7 +34,8 @@ export const createReview = async (req, res) => {
         return res.status(201).json(review)
 
     } catch (error) {
-        return res.status(500).json({ message: `Failed to create review ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to create review" })
     }
 }
 
@@ -44,6 +45,7 @@ export const getReviews = async (req, res) => {
         return res.status(200).json(review)
 
     } catch (error) {
-        return res.status(500).json({ message: `Failed to get review ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to get review" })
     }
 }
