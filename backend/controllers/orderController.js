@@ -34,7 +34,8 @@ export const RazorpayOrder = async (req, res) => {
         })
         return res.status(200).json(order)
     } catch (error) {
-        return res.status(500).json({ message: `Failed to create Razorpay Order ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Failed to create Razorpay Order" })
     }
 }
 
@@ -79,6 +80,7 @@ export const verifyPayment = async (req, res) => {
 
         return res.status(200).json({ message: "Payment verified and enrollment successful" })
     } catch (error) {
-        return res.status(500).json({ message: `Internal server error during payment verification ${error}` })
+        console.log(error)
+        return res.status(500).json({ message: "Internal server error during payment verification" })
     }
 }
