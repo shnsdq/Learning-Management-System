@@ -31,8 +31,8 @@ const EditLecture = () => {
             const formData = new FormData()
             formData.append("lectureTitle", lectureTitle)
             formData.append("isPreviewFree", isPreviewFree)
-             if (videoFile) formData.append("videoUrl", videoFile)
-            
+            if (videoFile) formData.append("videoUrl", videoFile)
+
             const result = await axios.post(serverUrl + `/api/course/editlecture/${lectureId}`, formData, { withCredentials: true })
 
             dispatch(setLectureData(lectureData.map(l => l._id === lectureId ? result.data : l)))
