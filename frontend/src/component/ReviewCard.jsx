@@ -18,15 +18,19 @@ const ReviewCard = ({ comment, rating, photoUrl, name, description, courseTitle 
       </div>
       <p className='text-gray-700 text-sm '>Review For :
         <span className='font-semibold'>{courseTitle} </span> </p>
-      <p className='text-gray-700 text-sm mb-5'>Review : <span className='font-semibold'>{comment} </span>  </p>
+      <p className='text-gray-700 text-sm mb-5'>Review :
+        <span className='font-semibold'>{comment} </span>  </p>
       <div className='flex items-center gap-2'>
-        <img src={photoUrl} className='w-10 h-10 rounded-full object-cover' alt="" />
+        {photoUrl
+          ? <img src={photoUrl} className='w-10 h-10 rounded-full object-cover' alt="" />
+          : <div className='w-10 h-10 rounded-full object-cover'>
+            {userData?.name?.slice(0, 1).toUpperCase()}
+          </div>}
         <div>
           <h2 className='font-semibold text-gray-800 text-sm'>{name} </h2>
           <p className='text-xs text-gray-500'>{description} </p>
         </div>
       </div>
-
     </div>
   )
 }
