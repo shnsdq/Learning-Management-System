@@ -106,12 +106,18 @@ const ViewCourse = () => {
               userId
             },
               { withCredentials: true })
-            setJustEnrolled(true)
-            toast.success(verifyPayment.data.message)
 
             // Immediately refresh user profile in Redux right after successful payment verification
             const userUpdate = await axios.get(serverUrl + "/api/user/getcurrentuser", { withCredentials: true });
             dispatch(setUserData(userUpdate.data || userUpdate.data.user))
+
+            const saved = userUpdate.data.enrolledCourses?.some(c => String(c?._id || c) === String(courseId))
+            if (saved) {
+              setJustEnrolled(true)
+              toast.success(verifyPayment.data.message)
+            } else {
+              toast.error("Payment received, but enrollment didn't save. Please contact support.")
+            }
 
           } catch (error) {
             toast.error(error?.response?.data?.message || "Payment verification failed")
