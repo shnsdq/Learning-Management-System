@@ -1,8 +1,12 @@
 import React from 'react'
 import { FaStar } from "react-icons/fa";
 import { FaRegStar } from "react-icons/fa";
+import { useSelector } from 'react-redux';
 
 const ReviewCard = ({ comment, rating, photoUrl, name, description, courseTitle }) => {
+
+  const { userData } = useSelector(state => state.user)
+
   return (
     <div className='bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 max-w-sm w-full'>
 
