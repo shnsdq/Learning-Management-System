@@ -12,8 +12,12 @@ const RazorPayInstance = new razorpay({
 
 export const RazorpayOrder = async (req, res) => {
     try {
-        const { courseId } = req.body
         const userId = req.userId
+        if (!userId) {
+            return res.status(401).json({ message: "Please log in again" })
+        }
+
+        const { courseId } = req.body
 
         const course = await Course.findById(courseId)
         if (!course || !course.isPublished) {
@@ -41,8 +45,12 @@ export const RazorpayOrder = async (req, res) => {
 
 export const verifyPayment = async (req, res) => {
     try {
-        const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body
         const userId = req.userId
+        if (!userId) {
+            return res.status(401).json({ message: "Please log in again" })
+        }
+
+        const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body
 
         if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
             return res.status(400).json({ message: "Missing payment details" })
