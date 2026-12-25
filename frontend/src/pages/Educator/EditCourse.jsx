@@ -129,7 +129,7 @@ const EditCourse = () => {
     <div className='max-w-5xl mx-auto p-6 mt-10 bg-white rounded-lg shadow-md'>
       {/* top bar */}
       <div className='flex items-center justify-center gap-[20px] md:justify-between flex-col md:flex-row mb-6 relative '>
-        <FaArrowLeftLong className='top-[20%] md:top-[20px] absolute left-[0] md:left-[2%] w-[22px] h-[22px] cursor-pointer' onClick={() => navigate('/courses')} />
+        <FaArrowLeftLong className='top-[20%] md:top-[10px] absolute left-[0] md:left-[2%] w-[22px] h-[22px] cursor-pointer' onClick={() => navigate('/courses')} />
 
         <h2 className='text-2xl font-semibold md:pl-[60px] '>Add Detail Information regarding the course</h2>
         <div className='space-x-2 space-y-2'>
@@ -139,7 +139,7 @@ const EditCourse = () => {
       </div>
 
       {/* form details */}
-      <div className='bg-gray-70 p-6 rounded-md'>
+      <div className='bg-gray-100 p-6 rounded-md'>
         <h2 className='text-lg font-medium mb-4'>Basic Course Information</h2>
         <div className='space-x-2 space-y-2'>
           {!isPublished

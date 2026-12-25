@@ -27,7 +27,7 @@ const ReviewCard = ({ comment, rating, photoUrl, name, description, courseTitle 
       <div className='flex items-center gap-2'>
         {photoUrl
           ? <img src={photoUrl} className='w-10 h-10 rounded-full object-cover' alt="" />
-          : <div className='w-10 h-10 rounded-full object-cover'>
+          : <div className='w-10 h-10 rounded-full text-white flex items-center justify-center border-2 bg-black border-white'>
             {userData?.name?.slice(0, 1).toUpperCase()}
           </div>}
         <div>
